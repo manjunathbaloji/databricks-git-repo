@@ -1,0 +1,27 @@
+# Declarative Automation Bundle configuration, more info here: https://docs.databricks.com/en/dev-tools/bundles/settings.html
+bundle:
+  name: "DAB_Batch01"
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+targets:
+  # The 'dev' target, for development purposes. This target is the default.
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405618985826211.11.azuredatabricks.net
+
+  # The 'prod' target, used for production deployment.
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405618985826211.11.azuredatabricks.net
+      # We always use /Users/manjunath.baloji@gmail.com for all resources to make sure we only have a single copy.
+      root_path: /Users/manjunath.baloji@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      # This runs as manjunath.baloji@gmail.com in production. We could also use a service principal here,
+      # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
+      user_name: manjunath.baloji@gmail.com
